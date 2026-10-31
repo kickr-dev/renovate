@@ -4,16 +4,15 @@
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
 
     "goGetDirs": ["./..."],
-    "postUpdateOptions": [
-        "goGenerate",
-        "gomodUpdateImportPaths"
-    ],
+    "postUpdateOptions": ["gomodUpdateImportPaths"],
 
     "packageRules": [
         {
             "matchManagers": ["gomod"],
             "postUpgradeTasks": {
                 "commands": [
+                    // not the goGenerate postUpdateOption: it duplicates go.sum in the branch artifacts and the stale copy overwrites the tidied one.
+                    "go generate ./...",
                     // use manual go mod tidy to get the override when using hugo.json
                     "go mod tidy",
                     // fail when a dependency forced a go directive bump: the artifact error fails the CI pipeline, so GitLab cancels auto-merge.

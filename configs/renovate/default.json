@@ -172,6 +172,25 @@
                 // <text>_version=<currentValue>
                 "renovate:\\sdatasource=(?<datasource>\\S+)\\spackageName=(?<packageName>\\S+)(?:\\sdepName=(?<depName>\\S+))?(?:\\sversioning=(?<versioning>\\S+))?\\s+\\S+_version=(?<currentValue>[\\w.+-]+)\n"
             ]
+        },
+        {
+            "customType": "jsonata",
+            "description": "Update tag (and sha) pinned GitHub sources in AI agents plugins and marketplaces JSON files",
+            "fileFormat": "json",
+            "managerFilePatterns": [
+                "/^marketplace\\.json$/",
+                "/(^|/)\\.claude-plugin/marketplace\\.json$/",
+                "/(^|/)\\.github/plugin/marketplace\\.json$/",
+                "/(^|/)\\.plugin/marketplace\\.json$/",
+                "/(^|/)\\.github/copilot/settings\\.json$/",
+                "/(^|/)(?:\\.|dot_|private_dot_)claude/settings(?:\\.local|\\.partial)?\\.json$/",
+                "/(^|/)(?:\\.|dot_|private_dot_)copilot/(?:config|settings)(?:\\.partial)?\\.json$/",
+                "/(^|/)(?:\\.|dot_|private_dot_)factory/settings(?:\\.local|\\.partial)?\\.json$/"
+            ],
+            "matchStrings": [
+                "**[source = \"github\" and ref].{ \"packageName\": repo, \"currentValue\": ref, \"currentDigest\": sha }"
+            ],
+            "datasourceTemplate": "github-tags"
         }
     ]
 }

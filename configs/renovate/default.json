@@ -111,19 +111,19 @@
         },
         {
             "matchDepTypes": ["!devDependencies"],
-            "matchManagers": ["bun", "npm", "pnpm", "yarn"],
+            "matchManagers": ["bun", "npm"],
             "groupName": "Node dependencies",
             "groupSlug": "node-dependencies"
         },
         {
             "matchDepTypes": ["devDependencies"],
-            "matchManagers": ["bun", "npm", "pnpm", "yarn"],
+            "matchManagers": ["bun", "npm"],
             "groupName": "Node dev dependencies",
             "groupSlug": "node-dev-dependencies"
         },
         {
             "matchDepTypes": ["peerDependencies"],
-            "matchManagers": ["bun", "npm", "pnpm", "yarn"],
+            "matchManagers": ["bun", "npm"],
             "enabled": false
         },
         {
